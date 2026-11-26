@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.1.0
+
+First version.
+
+- Paste or drop files into a block: they go to your bucket, with a marker in their place until the link is in.
+- `/Upload a file with Aktar` and **Aktar: Upload a file** for files picked from disk.
+- Failed uploads are kept on this computer; **Aktar: Retry failed uploads** sends them again.
+- Destinations from an Aktar transfer link, entered by hand (checked with a test upload first), or from the Aktar app on this computer.
+- Location removed from photos, text sent as UTF-8, path templates with `{graph}` and `{page}`.
+- English and Turkish.

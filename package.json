@@ -1,0 +1,40 @@
+{
+  "name": "logseq-aktar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Paste or drop files into Logseq and get links from your own S3, Cloudflare R2 or Backblaze B2 bucket.",
+  "license": "MIT",
+  "author": "Mert Topuz",
+  "homepage": "https://getaktar.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/getaktar/logseq"
+  },
+  "type": "module",
+  "main": "dist/index.html",
+  "logseq": {
+    "id": "aktar",
+    "title": "Aktar",
+    "icon": "./icon.png",
+    "main": "dist/index.html",
+    "effect": true
+  },
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit && node esbuild.config.mjs production",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"test/**/*.test.ts\"",
+    "check": "pnpm build && pnpm test && node scripts/check-ported.mjs",
+    "check:ported": "node scripts/check-ported.mjs",
+    "package": "pnpm build && node scripts/package.mjs"
+  },
+  "dependencies": {
+    "@logseq/libs": "0.3.6",
+    "@noble/hashes": "^2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "esbuild": "0.28.2",
+    "typescript": "^7.0.2"
+  }
+}
