@@ -5,6 +5,7 @@ import { FailedUploads, base64ToBytes, bytesToBase64, type KeyValue } from '../s
 import { uploadIntoEditor, type MarkerEditor } from '../src/editor/flow.ts';
 import { tolerantStorage } from '../src/fileStorage.ts';
 import { hasRequestProxy, netHttp, type NetLike } from '../src/http.ts';
+import { spacedAfter } from '../src/links.ts';
 import { findMarker, marker, markdownLabel, markdownLink, markdownTarget, pastedName, replaceMarker } from '../src/links.ts';
 import { addFromTransfer, checkDestination, manualDestination, transferErrorMessage } from '../src/setup.ts';
 import { DestinationStore, secretName } from '../src/store/destinations.ts';
@@ -216,4 +217,11 @@ test('a file that isn\'t there yet reads as empty, other errors still throw (Log
   });
   await store.load();
   assert.ok(!store.defaultDestination());
+});
+
+test('a link pasted right after a word gets a space, so Logseq shows the image', () => {
+  assert.equal(spacedAfter('Hero image:', '![a](https://x/a.png)'), ' ![a](https://x/a.png)');
+  assert.equal(spacedAfter('Hero image: ', '![a](https://x/a.png)'), '![a](https://x/a.png)');
+  assert.equal(spacedAfter('line\n', 'x'), 'x');
+  assert.equal(spacedAfter('', 'x'), 'x');
 });

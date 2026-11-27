@@ -1,6 +1,6 @@
 import '@logseq/libs';
 
-import { findMarker, replaceMarker } from '../links.ts';
+import { findMarker, replaceMarker, spacedAfter } from '../links.ts';
 import type { MarkerEditor } from './flow.ts';
 
 /**
@@ -46,6 +46,13 @@ export async function editingBlock(): Promise<string | null> {
   return typeof editing === 'string' ? editing : null;
 }
 
+/** The open editor's text up to the cursor, or '' when there's no open editor. */
+function textBeforeCursor(): string {
+  const doc = hostDocument();
+  const textarea = editorTextarea(doc?.activeElement ?? null) ?? doc?.querySelector<HTMLTextAreaElement>('.editor-inner textarea') ?? null;
+  return textarea ? textarea.value.slice(0, textarea.selectionStart) : '';
+}
+
 /**
  * Replaces the marker in the editor's textarea when the block is open, the
  * way typing would (so Logseq saves it as usual). False when no open
@@ -79,7 +86,7 @@ export class BlockMarkerEditor implements MarkerEditor {
 
   async insert(text: string): Promise<void> {
     if (this.mode === 'cursor' && (await editingBlock()) === this.blockUuid) {
-      await logseq.Editor.insertAtEditingCursor(text);
+      await logseq.Editor.insertAtEditingCursor(spacedAfter(textBeforeCursor(), text));
       return;
     }
     const current = blockText(await logseq.Editor.getBlock(this.blockUuid)) ?? '';

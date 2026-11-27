@@ -2,7 +2,9 @@
 
 Paste or drop a screenshot or any file into a block and get a link from **your own** S3, Cloudflare R2, Backblaze B2, DigitalOcean Spaces or MinIO bucket. Your graph stays small, files live in your bucket, and every link is a plain `https://` URL that works without the plugin.
 
-<!-- Screenshot or GIF for the marketplace: paste a screenshot, the marker, the link. -->
+![A screenshot pasted into a Logseq block, uploaded to the bucket and shown from its link](docs/paste.png)
+
+![The Aktar panel in Logseq: where uploads go, and three ways to add a destination](docs/panel.png)
 
 ## Features
 

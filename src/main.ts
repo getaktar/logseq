@@ -222,47 +222,47 @@ async function main(): Promise<void> {
 
   const host = hostDocument();
   if (host) {
-    host.addEventListener(
-      'paste',
-      (event: ClipboardEvent) => {
-        if (event.defaultPrevented || !settings().pasteUpload) return;
-        if (!editorTextarea(event.target)) return;
-        const files = Array.from(event.clipboardData?.files ?? []);
-        if (files.length === 0 || !store.defaultDestination() || !readyDestination()) return;
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        void (async () => {
-          const blockUuid = await editingBlock();
-          if (!blockUuid) {
-            void logseq.UI.showMsg(t('Click into a block first, then upload.'), 'warning');
-            return;
-          }
-          await uploadInto(files, blockUuid, 'cursor');
-        })().catch((error) => void logseq.UI.showMsg(errorMessage(error), 'error'));
-      },
-      true,
-    );
-    host.addEventListener(
-      'drop',
-      (event: DragEvent) => {
-        if (event.defaultPrevented || !settings().dropUpload) return;
-        const files = Array.from(event.dataTransfer?.files ?? []);
-        if (files.length === 0) return;
-        const inEditor = Boolean(editorTextarea(event.target));
-        const targetBlock = blockUuidAt(event.target);
-        if (!inEditor && !targetBlock) return;
-        if (!store.defaultDestination() || !readyDestination()) return;
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        void (async () => {
-          const editing = inEditor ? await editingBlock() : null;
-          const blockUuid = editing ?? targetBlock;
-          if (!blockUuid) return;
-          await uploadInto(files, blockUuid, editing ? 'cursor' : 'append');
-        })().catch((error) => void logseq.UI.showMsg(errorMessage(error), 'error'));
-      },
-      true,
-    );
+    const onPaste = (event: ClipboardEvent) => {
+      if (event.defaultPrevented || !settings().pasteUpload) return;
+      if (!editorTextarea(event.target)) return;
+      const files = Array.from(event.clipboardData?.files ?? []);
+      if (files.length === 0 || !store.defaultDestination() || !readyDestination()) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      void (async () => {
+        const blockUuid = await editingBlock();
+        if (!blockUuid) {
+          void logseq.UI.showMsg(t('Click into a block first, then upload.'), 'warning');
+          return;
+        }
+        await uploadInto(files, blockUuid, 'cursor');
+      })().catch((error) => void logseq.UI.showMsg(errorMessage(error), 'error'));
+    };
+    const onDrop = (event: DragEvent) => {
+      if (event.defaultPrevented || !settings().dropUpload) return;
+      const files = Array.from(event.dataTransfer?.files ?? []);
+      if (files.length === 0) return;
+      const inEditor = Boolean(editorTextarea(event.target));
+      const targetBlock = blockUuidAt(event.target);
+      if (!inEditor && !targetBlock) return;
+      if (!store.defaultDestination() || !readyDestination()) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      void (async () => {
+        const editing = inEditor ? await editingBlock() : null;
+        const blockUuid = editing ?? targetBlock;
+        if (!blockUuid) return;
+        await uploadInto(files, blockUuid, editing ? 'cursor' : 'append');
+      })().catch((error) => void logseq.UI.showMsg(errorMessage(error), 'error'));
+    };
+    host.addEventListener('paste', onPaste, true);
+    host.addEventListener('drop', onDrop, true);
+    // Logseq's window outlives the plugin: without this, a plugin that was
+    // updated, reloaded or turned off would still take pastes and drop them.
+    logseq.beforeunload(async () => {
+      host.removeEventListener('paste', onPaste, true);
+      host.removeEventListener('drop', onDrop, true);
+    });
   } else {
     console.info('Aktar: Logseq’s window isn’t reachable here, so paste and drop are left to Logseq. “Upload a file with Aktar” still works.');
   }

@@ -62,3 +62,12 @@ export function replaceMarker(text: string, id: string, replacement: string): st
   const at = findMarker(text, id);
   return at ? text.slice(0, at.start) + replacement + text.slice(at.end) : null;
 }
+
+/**
+ * Text inserted right after a word gets a space first: Logseq trims a
+ * block's trailing space, and `word![name](url)` shows as a link with a
+ * "!" in front of it instead of the image.
+ */
+export function spacedAfter(before: string, text: string): string {
+  return before && !/\s$/.test(before) ? ` ${text}` : text;
+}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- A file pasted right after a word gets a space before its link, so Logseq shows the image instead of a link with a "!" in front.
+- Turning the plugin off, reloading or updating it no longer leaves a stale copy taking pastes and drops until Logseq restarts.
+
 ## 0.1.1
 
 - Works on Logseq 2: the plugin no longer stops at start when nothing is saved yet, so its toolbar button and commands show up on a fresh install.
