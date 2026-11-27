@@ -3,6 +3,7 @@ import { test } from 'node:test';
 
 import { FailedUploads, base64ToBytes, bytesToBase64, type KeyValue } from '../src/editor/failed.ts';
 import { uploadIntoEditor, type MarkerEditor } from '../src/editor/flow.ts';
+import { tolerantStorage } from '../src/fileStorage.ts';
 import { hasRequestProxy, netHttp, type NetLike } from '../src/http.ts';
 import { findMarker, marker, markdownLabel, markdownLink, markdownTarget, pastedName, replaceMarker } from '../src/links.ts';
 import { addFromTransfer, checkDestination, manualDestination, transferErrorMessage } from '../src/setup.ts';
@@ -197,4 +198,22 @@ test('only Logseq 2.0 and later have the request proxy', () => {
   assert.equal(hasRequestProxy('10.0.0'), true);
   assert.equal(hasRequestProxy('0.10.15'), false);
   assert.equal(hasRequestProxy(undefined), false);
+});
+
+test('a file that isn\'t there yet reads as empty, other errors still throw (Logseq 2 rejects missing files)', async () => {
+  const missing = () => Promise.reject(new Error('file not existed'));
+  const storage = tolerantStorage({ getItem: missing, setItem: async () => {}, removeItem: missing, allKeys: missing });
+  assert.equal(await storage.getItem('destinations'), null);
+  await storage.removeItem('destinations');
+  assert.deepEqual(await storage.allKeys(), []);
+  const broken = tolerantStorage({ getItem: () => Promise.reject(new Error('EACCES')), setItem: async () => {}, removeItem: async () => {}, allKeys: async () => [] });
+  await assert.rejects(broken.getItem('destinations'), /EACCES/);
+  const store = new DestinationStore({
+    read: async (name) => (await storage.getItem(name)) || null,
+    write: async () => {},
+    readSecret: async () => null,
+    writeSecret: async () => {},
+  });
+  await store.load();
+  assert.ok(!store.defaultDestination());
 });

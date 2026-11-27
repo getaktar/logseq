@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Works on Logseq 2: the plugin no longer stops at start when nothing is saved yet, so its toolbar button and commands show up on a fresh install.
+
 ## 0.1.0
 
 First version.

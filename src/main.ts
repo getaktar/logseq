@@ -6,6 +6,7 @@ import { errorMessage } from './core/types.ts';
 import { BlockMarkerEditor, blockUuidAt, copyText, editingBlock, editorTextarea, hostDocument, pageNameOf, pickFilesInHost } from './editor/blocks.ts';
 import { FailedUploads, type KeyValue } from './editor/failed.ts';
 import { uploadIntoEditor, type FlowHandlers, type IncomingFile } from './editor/flow.ts';
+import { tolerantStorage } from './fileStorage.ts';
 import { fetchHttp, hasRequestProxy, netHttp, type NetLike } from './http.ts';
 import { marker, markdownLink, pastedName } from './links.ts';
 import { setLanguage } from './locales/language.ts';
@@ -79,12 +80,13 @@ async function main(): Promise<void> {
   const proxied = Boolean(net) && hasRequestProxy(appInfo?.version);
   const http: HttpClient = proxied && net ? netHttp(net) : fetchHttp;
 
-  const backend = fileStorageBackend(logseq.FileStorage);
+  const fileStorage = tolerantStorage(logseq.FileStorage);
+  const backend = fileStorageBackend(fileStorage);
   const store = new DestinationStore(backend);
   await store.load();
   const bridge = new AppBridge(backend, store, http);
   const uploads = new Uploads(store, bridge, () => settings(), http);
-  const failed = new FailedUploads(logseq.FileStorage);
+  const failed = new FailedUploads(fileStorage);
 
   const appRoot = document.getElementById('app');
   if (!appRoot) throw new Error('Aktar: #app is missing from index.html');
