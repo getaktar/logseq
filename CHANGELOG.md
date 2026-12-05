@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Destinations from the Aktar app that aren't S3 buckets are labelled as what they are: Custom Uploader, WebDAV or SFTP.
+
 ## 0.1.2
 
 - A file pasted right after a word gets a space before its link, so Logseq shows the image instead of a link with a "!" in front.

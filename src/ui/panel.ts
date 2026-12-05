@@ -1,6 +1,6 @@
 import '@logseq/libs';
 
-import type { AppBridge } from '../bridge/bridge.ts';
+import { appKindName, type AppBridge } from '../bridge/bridge.ts';
 import { DEFAULT_PORT } from '../bridge/appClient.ts';
 import { t } from '../core/i18n.ts';
 import { looksLikeTransferLink } from '../core/transfer.ts';
@@ -145,7 +145,9 @@ export class Panel {
     const destinations = store.all();
     const current = store.defaultDestination();
     const rows = destinations.map((d) => {
-      const status = d.fromApp && !store.hasKeys(d.id) ? t('through the Aktar app') : store.hasKeys(d.id) ? presetDisplayName(d.preset) : t('keys missing on this computer');
+      const kindName = appKindName(d.appKind);
+      const viaApp = kindName ? t('{0}, through the Aktar app', kindName) : t('through the Aktar app');
+      const status = d.fromApp && !store.hasKeys(d.id) ? viaApp : store.hasKeys(d.id) ? presetDisplayName(d.preset) : t('keys missing on this computer');
       return h(
         'li',
         {},
@@ -159,7 +161,7 @@ export class Panel {
             onchange: () => void store.setDefault(d.id),
           }),
           h('span', { class: 'name' }, d.name),
-          h('span', { class: 'hint' }, `${status} · ${d.publicBaseURL}`),
+          h('span', { class: 'hint' }, d.publicBaseURL ? `${status} · ${d.publicBaseURL}` : status),
         ),
         d.fromApp && !store.hasKeys(d.id)
           ? null
