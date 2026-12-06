@@ -39,6 +39,7 @@ export const TR: Record<string, string> = {
   'Couldn’t find an unused short name after {0} tries. Nothing was overwritten.': '{0} denemede boş bir kısa ad bulunamadı. Hiçbir dosyanın üzerine yazılmadı.',
   'Couldn’t read {0}.': '{0} okunamadı.',
   'Custom Uploader': 'Özel Yükleyici',
+  'Folder': 'Klasör',
   'Couldn’t upload {0}: {1}': '{0} yüklenemedi: {1}',
   'Couldn’t upload {0}: {1} The file is kept; run “Aktar: Retry failed uploads” to send it again.': '{0} yüklenemedi: {1} Dosya saklandı; yeniden göndermek için “Aktar: Başarısız yüklemeleri yeniden dene” komutunu çalıştır.',
   'Disconnect': 'Bağlantıyı kes',

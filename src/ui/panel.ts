@@ -145,7 +145,7 @@ export class Panel {
     const destinations = store.all();
     const current = store.defaultDestination();
     const rows = destinations.map((d) => {
-      const kindName = appKindName(d.appKind);
+      const kindName = appKindName(d.appKind, d.appProvider);
       const viaApp = kindName ? t('{0}, through the Aktar app', kindName) : t('through the Aktar app');
       const status = d.fromApp && !store.hasKeys(d.id) ? viaApp : store.hasKeys(d.id) ? presetDisplayName(d.preset) : t('keys missing on this computer');
       return h(
