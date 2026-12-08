@@ -327,7 +327,7 @@ export class Panel {
           void this.run(async () => {
             const token = value(form, 'token').trim();
             const port = Number(value(form, 'port')) || DEFAULT_PORT;
-            if (!/^[0-9a-f]{32,128}$/i.test(token)) {
+            if (!/^(?:[0-9a-f]{32,128}|akt_[A-Za-z0-9_-]{43})$/i.test(token)) {
               this.say(t('That isn’t an Aktar token. Copy it from Aktar’s Settings > Integrations.'), 'error');
               return;
             }

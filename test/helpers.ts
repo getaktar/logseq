@@ -1,7 +1,7 @@
 import { createServer as createHttpServer, type IncomingMessage, type Server } from 'node:http';
 import { createServer } from 'node:net';
 
-import { helloProof } from '../src/bridge/appClient.ts';
+import { helloProof, tokenId } from '../src/bridge/appClient.ts';
 import type { NetLike } from '../src/http.ts';
 import type { StoreBackend } from '../src/store/destinations.ts';
 
@@ -85,7 +85,9 @@ export async function startFakeApp(token: string, options: { impostor?: boolean 
     }
     if (url.pathname === '/v1/hello') {
       const nonce = url.searchParams.get('nonce') ?? '';
-      return send(200, { app: 'Aktar', proof: helloProof(options.impostor ? '0'.repeat(32) : token, nonce) });
+      // Like an app with a token per client: without the token's id (`client`), it proves itself with another token, its Default one.
+      const proofToken = options.impostor ? '0'.repeat(32) : url.searchParams.get('client') === tokenId(token) ? token : 'default-token';
+      return send(200, { app: 'Aktar', proof: helloProof(proofToken, nonce) });
     }
     if (request.headers.authorization !== `Bearer ${token}`) return send(401, { error: 'Wrong token.' });
     app.authorized++;
