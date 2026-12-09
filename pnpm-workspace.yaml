@@ -2,3 +2,8 @@
 # fail a CI install on unapproved ones). esbuild's only fetches its binary.
 allowBuilds:
   esbuild: true
+
+# @logseq/libs pins an older DOMPurify; 3.5.0 fixes GHSA SAFE_FOR_TEMPLATES
+# bypass (nested <form>). Drop this once @logseq/libs ships it.
+overrides:
+  dompurify: ^3.5.0

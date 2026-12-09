@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5
+
+- DOMPurify, which comes with Logseq's plugin library, is 3.5.1 (fixes a SAFE_FOR_TEMPLATES bypass in older versions).
+
 ## 0.1.4
 
 ### Added

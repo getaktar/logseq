@@ -1,6 +1,6 @@
 {
   "name": "logseq-aktar",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": true,
   "description": "Paste or drop files into Logseq and get links from your own S3, Cloudflare R2 or Backblaze B2 bucket.",
   "license": "MIT",
